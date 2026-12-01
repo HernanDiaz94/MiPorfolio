@@ -14,14 +14,14 @@ export const profile = {
 
 export const projects = [
   {
-    id: 'sistema-gestion-minero',
+    id: 'minero',
     nombre: 'Sistema de Gestión Minero',
     descripcion:
       'Plataforma SaaS multiempresa para la operación de compañías mineras: control de roles y permisos, proyectos y yacimientos, personal y cuadrillas, maquinaria, partes diarios, producción, aprobaciones, reportes y auditoría.',
     tecnologias: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
     imagen_url: '/sistema-gestion-minero.svg',
     enlace_github: 'https://github.com/HernanDiaz94/SistemaDeGestionMinero',
-    enlace_demo: '',
+    enlace_demo: '/demo-minero.html',
   },
   {
     id: 'atilio-bar',

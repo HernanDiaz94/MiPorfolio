@@ -10,7 +10,9 @@
   <style>
     :root {
       --amber: #f59e0b;
+      --amber-strong: #d97706;
       --green: #064e3b;
+      --white: #ffffff;
       --slate-950: #020617;
       --slate-900: #0f172a;
       --slate-800: #1e293b;
@@ -18,165 +20,330 @@
       --slate-500: #64748b;
       --slate-400: #94a3b8;
       --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
       --slate-100: #f1f5f9;
       --slate-50: #f8fafc;
+      --radius: 14px;
       --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body { font-family: var(--font); color: var(--slate-900); background: var(--slate-50); -webkit-font-smoothing: antialiased; }
     .hidden { display: none !important; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; }
 
-    /* Login */
+    /* ---------- Login ---------- */
     #login {
-      height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 0; position: relative;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 20px;
       background: radial-gradient(500px 360px at -10% 110%, rgba(6,78,59,.35), transparent 60%),
                   radial-gradient(520px 380px at 90% -10%, rgba(245,158,11,.18), transparent 60%),
-                  var(--slate-950); color: #fff;
+                  var(--slate-950);
+      color: #fff;
     }
-    .brand-pill { display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:999px;
-      background:rgba(245,158,11,.18); border:1px solid rgba(245,158,11,.45); font-weight:800; letter-spacing:.08em; font-size:13px; }
-    .brand-pill svg { color:var(--amber); }
+    .login-wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(245,158,11,.18); border: 1px solid rgba(245,158,11,.45);
+      font-weight: 800; letter-spacing: .08em; font-size: 13px;
+    }
+    .brand-pill svg { color: var(--amber); width: 17px; height: 17px; }
     .card {
-      width:100%; max-width:400px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
-      border-radius:18px; padding:22px; box-shadow:0 30px 80px rgba(2,6,23,.35);
-      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px; padding: 24px; box-shadow: 0 30px 80px rgba(2,6,23,.35);
     }
-    .card h1 { font-size:22px; font-weight:800; line-height:1.2; }
-    .card h1 span { color:var(--amber); }
-    .card .sub { color:#94a3b8; font-size:13px; line-height:1.6; margin-top:6px; }
-    .field { display:flex; flex-direction:column; gap:6px; margin-top:14px; }
-    .field label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#94a3b8; }
-    .field input { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:10px;
-      padding:11px 13px; color:#fff; font-family:var(--font); font-size:14px; outline:none; }
-    .field input:focus { border-color:var(--amber); box-shadow:0 0 0 3px rgba(245,158,11,.25); }
-    .demo-clients { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
-    .client { border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); border-radius:10px; padding:10px 12px; cursor:pointer; transition:background .15s; font-size:13px; color:#fff; }
-    .client:hover { background:rgba(245,158,11,.16); border-color:var(--amber); }
-    .client .nm { font-weight:700; }
-    .client .sv { font-size:11px; color:#94a3b8; }
-    .login-note { margin-top:14px; font-size:11px; color:#64748b; text-align:center; line-height:1.5; }
-    .login-foot { margin-top:14px; text-align:center; font-size:11px; color:#64748b; }
+    .card h1 { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; line-height: 1.25; }
+    .card h1 svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--amber); }
+    .card .sub { color: #94a3b8; font-size: 13px; line-height: 1.6; margin-top: 8px; }
+    .demo-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .client {
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+      min-width: 0; min-height: 58px; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06);
+      color: #fff; font-family: var(--font); text-align: left; transition: background .15s, border-color .15s;
+    }
+    .client:hover { background: rgba(245,158,11,.16); border-color: var(--amber); }
+    .client .nm { font-size: 13px; font-weight: 700; }
+    .client .sv { font-size: 10px; line-height: 1.35; color: #94a3b8; overflow-wrap: anywhere; }
+    .demo-pass { margin-top: 12px; text-align: center; font-size: 11px; color: #94a3b8; }
+    .demo-pass strong { color: var(--amber); font-weight: 700; }
+    .login-note { margin-top: 18px; font-size: 11px; color: #64748b; text-align: center; line-height: 1.6; }
+    .login-foot { margin-top: 12px; text-align: center; font-size: 11px; color: #64748b; }
 
-    /* App */
-    #app { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
-    #topbar { display:flex; align-items:center; gap:12px; padding:10px 16px;
-      background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--slate-200); }
-    #topbar .logo { font-weight:800; font-size:15px; display:flex;align-items:center;gap:8px; color:var(--slate-900); }
-    #topbar .logo svg { width:18px; height:18px; color:var(--amber); }
-    #topbar .user { display:flex;align-items:center;gap:8px; color:var(--slate-700); }
-    #topbar .user .av { width:28px;height:28px;border-radius:50%;background:var(--amber);color:#020617;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px; }
-    #main { flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:16px; }
-    .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .kpi { background:var(--white); border:1px solid var(--slate-200); border-radius:12px; padding:14px 16px; }
-    .kpi .l { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--slate-500); }
-    .kpi .v { font-size:22px; font-weight:800; color:var(--slate-900); line-height:1.15; }
-    .kpi .s { font-size:12px; color:var(--slate-500); margin-top:3px; }
-    .kpi.pos .v { color:var(--green); }
+    /* ---------- App ---------- */
+    #app { display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+    #topbar {
+      flex: 0 0 auto; position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--slate-900); }
+    .logo svg { width: 18px; height: 18px; color: var(--amber); }
+    .topbar-user { display: flex; align-items: center; gap: 10px; color: var(--slate-700); }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: var(--slate-950);
+      font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .user-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+    .user-mail { font-size: 11px; color: var(--slate-400); line-height: 1.2; }
+    .logout {
+      margin-left: 6px; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+      border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+      font-family: var(--font); font-size: 12px; font-weight: 600; transition: background .15s;
+    }
+    .logout:hover { background: var(--slate-100); }
 
-    .block { background:var(--white); border:1px solid var(--slate-200); border-radius:12px; overflow:hidden; }
-    .block-h { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--slate-100); }
-    .block-h h2 { font-size:14px; font-weight:700; }
-    .block-h .cnt { font-size:12px; color:var(--slate-400); }
-    .block-b { padding:12px 16px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--slate-100); }
-    th { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--slate-500); background:var(--slate-50); }
-    tbody tr:hover { background:var(--slate-50); }
-    .code { font-family:'SF Mono',monospace; font-weight:700; color:var(--slate-800); white-space:nowrap; }
-    .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }
-    .b-ap { background:#dcfce7; color:#166534; } .b-en { background:#dbeafe; color:#1e40af; }
-    .b-rev { background:#fef3c7; color:#92400e; } .b-br { background:#f1f5f9; color:#475569; }
-    .b-rc { background:#fee2e2; color:#991b1b; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
-    .actions .btn { padding:9px 14px; border-radius:10px; font-size:13px; font-weight:600; border:1px solid var(--slate-200);
-      background:var(--white); color:var(--slate-700); cursor:pointer; }
-    .actions .btn:hover { background:var(--slate-50); }
-    .actions .btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
-    .foot { margin-top:16px; text-align:center; font-size:11px; color:var(--slate-400); }
-    @media (max-width:760px){ .kpi-row{grid-template-columns:repeat(2,1fr);} }
+    #main { flex: 1 0 auto; padding: 24px; }
+    .main-inner { display: flex; flex-direction: column; gap: 16px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      min-height: 108px; background: var(--white); border: 1px solid var(--slate-200);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .kpi .l { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--slate-500); }
+    .kpi .v { font-size: 24px; font-weight: 800; color: var(--slate-900); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi .v .unit { font-size: 14px; font-weight: 600; color: var(--slate-400); }
+    .kpi .s { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .kpi .s.up { color: var(--green); font-weight: 600; }
+    .kpi.pos .v { color: var(--green); }
+
+    .block { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius); overflow: hidden; }
+    .block-h {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-bottom: 1px solid var(--slate-100);
+    }
+    .block-h h2 { font-size: 14px; font-weight: 700; }
+    .block-h .cnt { font-size: 12px; color: var(--slate-400); }
+    .block-b { padding: 14px 18px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+    th { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--slate-500); background: var(--slate-50); }
+    th:last-child, td:last-child { text-align: right; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--slate-50); }
+    .code { font-family: 'SF Mono', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; color: var(--slate-800); white-space: nowrap; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .b-ap { background: #dcfce7; color: #166534; } .b-en { background: #dbeafe; color: #1e40af; }
+    .b-rev { background: #fef3c7; color: #92400e; } .b-br { background: #f1f5f9; color: #475569; }
+    .b-rc { background: #fee2e2; color: #991b1b; }
+
+    .machines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .machine {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      min-height: 72px; padding: 12px; border-radius: 10px;
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+    }
+    .machine .mt { font-size: 12px; font-weight: 700; color: var(--slate-800); }
+    .machine .ms { font-size: 11px; color: var(--slate-500); }
+    .machine .ms.ok { color: #166534; }
+    .machine .ms.warn { color: #92400e; }
+
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 40px; padding: 9px 14px; border-radius: 10px; cursor: pointer;
+      font-family: var(--font); font-size: 13px; font-weight: 600;
+      border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--slate-100); }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.primary:hover { background: #043f30; }
+    .foot { text-align: center; font-size: 11px; color: var(--slate-400); padding: 4px 0 8px; }
+
+    @media (max-width: 900px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .machines { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 16px; }
+      #main { padding: 16px; }
+      .login-wrap { max-width: 100%; }
+      .demo-clients { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .machines { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+      .user-mail { display: none; }
+    }
   </style>
 </head>
 <body>
   <div id="login">
-    <div class="brand-pill">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>
-      MINING MANAGER
-    </div>
-    <div class="card">
-      <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:20px;height:20px;margin-right:8px;color:var(--amber);"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>Sistema de Gestión Minero</h1>
-      <p class="sub">Panel de <strong>Minera Aurora</strong>: yacimientos, cuadrillas, maquinaria, partes diarias y reportes.</p>
-      <div class="demo-clients">
-        <button class="client" onclick="login('admin@mineraaurora.com.ar')"><div class="nm">Minera Aurora</div><div class="sv">admin@mineraaurora.com.ar · Demo1234!</div></button>
-        <button class="client" onclick="login('supervisor@mineraaurora.com.ar')"><div class="nm">Supervisor</div><div class="sv">supervisor@mineraaurora.com.ar · Demo1234!</div></button>
-        <button class="client" onclick="login('superadmin@miningmanager.com.ar')"><div class="nm">Superadmin</div><div class="sv">superadmin@miningmanager.com.ar · Demo1234!</div></button>
-        <button class="client" onclick="login('operador@mineraaurora.com.ar')"><div class="nm">Operador</div><div class="sv">operador@mineraaurora.com.ar · Demo1234!</div></button>
+    <div class="login-wrap">
+      <div class="brand-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>
+        MINING MANAGER
       </div>
-      <div class="login-note">
-        Credenciales de demostración — solo para evaluación.<br/>
-        Ubicación: San Fernando del Valle de Catamarca · Argentina.
+
+      <div class="card">
+        <h1>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>
+          Sistema de Gestión Minero
+        </h1>
+        <p class="sub">Panel de <strong>Minera Aurora</strong>: yacimientos, cuadrillas, maquinaria, partes diarias y reportes.</p>
+
+        <div class="demo-clients">
+          <button type="button" class="client" onclick="login(this)" data-name="María González" data-email="admin@mineraaurora.com.ar">
+            <span class="nm">Minera Aurora</span><span class="sv">admin@mineraaurora.com.ar</span>
+          </button>
+          <button type="button" class="client" onclick="login(this)" data-name="Laura Ríos" data-email="supervisor@mineraaurora.com.ar">
+            <span class="nm">Supervisor</span><span class="sv">supervisor@mineraaurora.com.ar</span>
+          </button>
+          <button type="button" class="client" onclick="login(this)" data-name="Hernan Diaz" data-email="superadmin@miningmanager.com.ar">
+            <span class="nm">Superadmin</span><span class="sv">superadmin@miningmanager.com.ar</span>
+          </button>
+          <button type="button" class="client" onclick="login(this)" data-name="Andrés Peralta" data-email="operador@mineraaurora.com.ar">
+            <span class="nm">Operador</span><span class="sv">operador@mineraaurora.com.ar</span>
+          </button>
+        </div>
+        <p class="demo-pass">Contraseña para todas las cuentas: <strong>Demo1234!</strong></p>
+
+        <div class="login-note">
+          Credenciales de demostración — solo para evaluación.<br />
+          Ubicación: San Fernando del Valle de Catamarca · Argentina.
+        </div>
+        <div class="login-foot">© 2026 Minera Aurora SpA · Mining Manager MVP</div>
       </div>
-      <div class="login-foot">© 2026 Minera Aurora SpA · Mining Manager MVP</div>
     </div>
   </div>
 
   <div id="app" class="hidden">
     <div id="topbar">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>Mining Manager</div>
-      <div class="user"><div class="av">MG</div><div><div style="font-size:13px;font-weight:600">María González</div><div style="font-size:12px;color:var(--slate-400)">admin@mineraaurora.com.ar</div></div></div>
-    </div>
-    <div id="main">
-      <div class="kpi-row">
-        <div class="kpi"><p class="l">Toneladas extraídas</p><p class="v">2.984 <span style="font-size:14px;color:var(--slate-400)">t</span></p><p class="s">▲ 12% vs objetivo</p></div>
-        <div class="kpi"><p class="l">Transportadas</p><p class="v">2.712 <span style="font-size:14px;color:var(--slate-400)">t</span></p><p class="s">▲ 8% vs objetivo</p></div>
-        <div class="kpi"><p class="l">Avance de galerías</p><p class="v">48,6 <span style="font-size:14px;color:var(--slate-400)">m</span></p><p class="s">▲ 3,2 m/día promedio</p></div>
-        <div class="kpi"><p class="l">Partes aprobadas</p><p class="v">38 <span style="font-size:14px;color:var(--slate-400)">/ mes</span></p><p class="s">▲ 25% vs mes anterior</p></div>
-      </div>
-
-      <div class="block">
-        <div class="block-h"><h2>Partes diarias</h2><span class="cnt">12 partes en curso · Estado: operativo</span></div>
-        <div class="block-b">
-          <table>
-            <thead><tr><th>Código</th><th>Fecha</th><th>Yacimiento</th><th>Zona</th><th>Turno</th><th>Estado</th><th>Horas</th></tr></thead>
-            <tbody>
-              <tr><td class="code">OP-20260101-0001</td><td>01/01/26</td><td>Cobre Norte</td><td>Banco 1</td><td>Día</td><td><span class="badge b-ap">Aprobada</span></td><td>8</td></tr>
-              <tr><td class="code">OP-20260102-0001</td><td>02/01/26</td><td>Cobre Norte</td><td>Banco 1</td><td>Noche</td><td><span class="badge b-en">Enviada</span></td><td>8</td></tr>
-              <tr><td class="code">OP-20260103-0002</td><td>03/01/26</td><td>Diablas</td><td>Fase 2</td><td>Día</td><td><span class="badge b-rev">En revisión</span></td><td>8</td></tr>
-              <tr><td class="code">OP-20260104-0001</td><td>04/01/26</td><td>Subterráneo</td><td>Nivel 4</td><td>Día</td><td><span class="badge b-br">Borrador</span></td><td>8</td></tr>
-              <tr><td class="code">OP-20260105-0003</td><td>05/01/26</td><td>Cobre Norte</td><td>Frente Este</td><td>Noche</td><td><span class="badge b-rc">Rechazada</span></td><td>8</td></tr>
-              <tr><td class="code">OP-20260106-0002</td><td>06/01/26</td><td>Diablas</td><td>Banco 1</td><td>Día</td><td><span class="badge b-en">Enviada</span></td><td>8</td></tr>
-            </tbody>
-          </table>
+      <div class="topbar-inner container">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 2l4 4M12 2l-4 4"/><path d="M4 17a8 8 0 0 1 15-2.5"/><path d="M2 18h3M19 18h3"/></svg>
+          Mining Manager
+        </div>
+        <div class="topbar-user">
+          <div class="avatar" id="user-avatar">MG</div>
+          <div>
+            <div class="user-name" id="user-name">María González</div>
+            <div class="user-mail" id="user-mail">admin@mineraaurora.com.ar</div>
+          </div>
+          <button type="button" class="logout" onclick="logout()">Salir</button>
         </div>
       </div>
+    </div>
 
-      <div class="block">
-        <div class="block-h"><h2>Maquinaria en operación</h2><span class="cnt">8 unidades · 12 cuadrillas · 248 h/día</span></div>
-        <div class="block-b">
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">
-            <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;font-size:12px"><div style="font-weight:700;color:var(--slate-800)">EX-01 · Excavadora CAT 336</div><div style="font-size:11px;color:var(--slate-500)">966h · Operativa</div></div>
-            <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;font-size:12px"><div style="font-weight:700;color:var(--slate-800)">EX-02 · Excavadora Komatsu PC210</div><div style="font-size:11px;color:var(--slate-500)">512h · Operativa</div></div>
-            <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;font-size:12px"><div style="font-weight:700;color:var(--slate-800)">CM-01 · Camión Volvo A40</div><div style="font-size:11px;color:var(--slate-500)">1.204h · Operativa</div></div>
-            <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px;font-size:12px"><div style="font-weight:700;color:var(--slate-800)">CM-02 · Camión CAT 777G</div><div style="font-size:11px;color:var(--slate-500)">876h · En mantenimiento</div></div>
+    <div id="main">
+      <div class="main-inner container">
+        <div class="kpi-row">
+          <div class="kpi">
+            <p class="l">Toneladas extraídas</p>
+            <p class="v">2.984 <span class="unit">t</span></p>
+            <p class="s up">▲ 12% vs objetivo</p>
+          </div>
+          <div class="kpi">
+            <p class="l">Transportadas</p>
+            <p class="v">2.712 <span class="unit">t</span></p>
+            <p class="s up">▲ 8% vs objetivo</p>
+          </div>
+          <div class="kpi">
+            <p class="l">Avance de galerías</p>
+            <p class="v">48,6 <span class="unit">m</span></p>
+            <p class="s up">▲ 3,2 m/día promedio</p>
+          </div>
+          <div class="kpi">
+            <p class="l">Partes aprobadas</p>
+            <p class="v">38 <span class="unit">/ mes</span></p>
+            <p class="s up">▲ 25% vs mes anterior</p>
           </div>
         </div>
-      </div>
 
-      <div class="actions">
-        <button class="btn primary" onclick="alert('Nueva parte → mostrar formulario')">Nueva parte</button>
-        <button class="btn" onclick="alert('Reporte mensual → generar y descargar')">Reporte mensual</button>
-        <button class="btn" onclick="alert('Exportar Excel → descargar archivo .xlsx')">Excel</button>
+        <div class="block">
+          <div class="block-h">
+            <h2>Partes diarias</h2>
+            <span class="cnt">12 partes en curso · Estado: operativo</span>
+          </div>
+          <div class="block-b">
+            <div class="table-wrap">
+              <table>
+                <colgroup>
+                  <col style="width:22%" /><col style="width:11%" /><col style="width:15%" />
+                  <col style="width:15%" /><col style="width:9%" /><col style="width:16%" /><col style="width:12%" />
+                </colgroup>
+                <thead>
+                  <tr><th>Código</th><th>Fecha</th><th>Yacimiento</th><th>Zona</th><th>Turno</th><th>Estado</th><th>Horas</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="code">OP-20260101-0001</td><td>01/01/26</td><td>Cobre Norte</td><td>Banco 1</td><td>Día</td><td><span class="badge b-ap">Aprobada</span></td><td>8</td></tr>
+                  <tr><td class="code">OP-20260102-0001</td><td>02/01/26</td><td>Cobre Norte</td><td>Banco 1</td><td>Noche</td><td><span class="badge b-en">Enviada</span></td><td>8</td></tr>
+                  <tr><td class="code">OP-20260103-0002</td><td>03/01/26</td><td>Diablas</td><td>Fase 2</td><td>Día</td><td><span class="badge b-rev">En revisión</span></td><td>8</td></tr>
+                  <tr><td class="code">OP-20260104-0001</td><td>04/01/26</td><td>Subterráneo</td><td>Nivel 4</td><td>Día</td><td><span class="badge b-br">Borrador</span></td><td>8</td></tr>
+                  <tr><td class="code">OP-20260105-0003</td><td>05/01/26</td><td>Cobre Norte</td><td>Frente Este</td><td>Noche</td><td><span class="badge b-rc">Rechazada</span></td><td>8</td></tr>
+                  <tr><td class="code">OP-20260106-0002</td><td>06/01/26</td><td>Diablas</td><td>Banco 1</td><td>Día</td><td><span class="badge b-en">Enviada</span></td><td>8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">
+            <h2>Maquinaria en operación</h2>
+            <span class="cnt">8 unidades · 12 cuadrillas · 248 h/día</span>
+          </div>
+          <div class="block-b">
+            <div class="machines">
+              <div class="machine">
+                <div class="mt">EX-01 · Excavadora CAT 336</div>
+                <div class="ms ok">966 h · Operativa</div>
+              </div>
+              <div class="machine">
+                <div class="mt">EX-02 · Excavadora Komatsu PC210</div>
+                <div class="ms ok">512 h · Operativa</div>
+              </div>
+              <div class="machine">
+                <div class="mt">CM-01 · Camión Volvo A40</div>
+                <div class="ms ok">1.204 h · Operativa</div>
+              </div>
+              <div class="machine">
+                <div class="mt">CM-02 · Camión CAT 777G</div>
+                <div class="ms warn">876 h · En mantenimiento</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" onclick="alert('Nueva parte → mostrar formulario')">Nueva parte</button>
+          <button type="button" class="btn" onclick="alert('Reporte mensual → generar y descargar')">Reporte mensual</button>
+          <button type="button" class="btn" onclick="alert('Exportar Excel → descargar archivo .xlsx')">Excel</button>
+        </div>
+
+        <div class="foot">Minería · 180 días operando · Datos de demostración · © 2026 Minera Aurora SpA</div>
       </div>
-      <div class="foot">Minería · 180 días operando · Datos de demostración · © 2026 Minera Aurora SpA</div>
     </div>
   </div>
 
   <script>
-    window.login = function () {
+    function initials(name) {
+      return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toUpperCase())
+        .join('');
+    }
+
+    window.login = function (client) {
+      const name = client?.dataset?.name || 'María González';
+      const email = client?.dataset?.email || 'admin@mineraaurora.com.ar';
+
+      document.getElementById('user-name').textContent = name;
+      document.getElementById('user-mail').textContent = email;
+      document.getElementById('user-avatar').textContent = initials(name);
+
       document.getElementById('login').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
     };
+
     window.logout = function () {
       document.getElementById('app').classList.add('hidden');
       document.getElementById('login').classList.remove('hidden');

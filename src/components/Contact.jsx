@@ -134,12 +134,11 @@ const Contact = () => {
 
           <div>
             <form
-              name="contacto"
-              method="POST"
-              data-netlify="true"
-              onSubmit={handleSubmit}
-              className="space-y-4"
-            >
+                          name="contacto"
+                          method="POST"
+                          onSubmit={handleSubmit}
+                          className="space-y-4"
+                        >
               <input type="hidden" name="form-name" value="contacto" />
 
               <div>

@@ -115,7 +115,7 @@
 
     <!-- Formulario oculto: permite que Netlify Forms detecte el formulario
          durante el build. Los envíos desde React usan estos mismos campos. -->
-    <form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contacto" />
       <input type="text" name="name" />
       <input type="email" name="email" />

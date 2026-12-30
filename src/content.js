@@ -14,6 +14,16 @@ export const profile = {
 
 export const projects = [
   {
+    id: 'quiniela-catamarca',
+    nombre: 'Quiniela Catamarca',
+    descripcion:
+      'Sitio de resultados de la Quiniela de Catamarca con los 5 sorteos diarios, historial del último año con filtros, estadísticas de números frecuentes y atrasados, palpitós y buscador de sueños y clubes.',
+    tecnologias: ['React', 'Vite', 'JavaScript', 'Node.js', 'CSS', 'Vercel'],
+    imagen_url: '/quiniela-cta.jpg',
+    enlace_github: 'https://github.com/HernanDiaz94/quiniela-cta',
+    enlace_demo: 'https://quiniela-cta.vercel.app/',
+  },
+  {
     id: 'minero',
     nombre: 'Sistema de Gestión Minero',
     descripcion:
@@ -67,8 +77,8 @@ export const projects = [
     id: 'openworknature',
     nombre: 'Open Work Nature',
     descripcion:
-      'Sitio web institucional para Open Work Nature, con secciones de servicios, proyectos y blog, y formulario de contacto con envío de emails.',
-    tecnologias: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+      'Sitio institucional de OWN Consultoría, orientado a consultoría ambiental y análisis químicos: seis páginas de servicios, galería optimizada y contacto por SMTP con plantilla HTML. Incluye SEO técnico (JSON-LD, sitemap y redirecciones 301) y mejoras de rendimiento, seguridad y menú móvil.',
+    tecnologias: ['PHP', 'JavaScript', 'HTML', 'CSS', 'Bootstrap'],
     imagen_url: '/open-work-nature.jpg',
     enlace_github: 'https://github.com/HernanDiaz94/OpenWorkNature',
     enlace_demo: '/demo-openwork.html',
